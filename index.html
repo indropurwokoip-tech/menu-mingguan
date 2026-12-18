@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu Mingguan — Rencana Makan & Daftar Belanja</title>
+  <meta name="description" content="Pilih menu makan seminggu dengan cepat, lalu dapatkan daftar belanja otomatis. Tanpa akun, tersimpan di browser." />
+  <meta name="theme-color" content="#34c46f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Tema gelap untuk pengguna baru; pilihan tersimpan dipertahankan.
+    try {
+      var t = localStorage.getItem('menu_ui_theme');
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=20261218.1" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🍽️</div>
+        <div class="brand-text">
+          <p class="eyebrow">Rencana Makan</p>
+          <h1>Menu Mingguan</h1>
+          <p class="tagline">Pilih menu seminggu, acak yang belum cocok, lalu belanja dari daftar otomatis.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="settingsBtn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="settingsPanel" title="Pengaturan">⚙ Pengaturan</button>
+        <button id="themeToggle" class="btn btn-ghost btn-icon" type="button" aria-label="Ganti tema" title="Ganti tema">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+
+      <div class="settings-panel" id="settingsPanel" hidden>
+        <h2 class="settings-title">Pengaturan</h2>
+        <div class="settings-grid">
+          <label class="field">
+            <span>Makan per hari</span>
+            <select name="mealsPerDay">
+              <option value="3">3× (sarapan, siang, malam)</option>
+              <option value="2">2× (siang, malam)</option>
+              <option value="1">1× (malam)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Porsi rumah tangga</span>
+            <input type="number" name="servings" min="1" max="20" step="1" />
+          </label>
+          <label class="field">
+            <span>Jeda ulang resep (hari)</span>
+            <input type="number" name="maxRepeat" min="0" max="7" step="1" />
+          </label>
+        </div>
+        <p class="muted small">Menu yang sama tidak dipilih lagi dalam jeda ini saat mengacak. Porsi dipakai untuk menghitung daftar belanja.</p>
+        <div class="settings-actions">
+          <button class="btn btn-soft btn-sm" type="button" data-setting-action="reset-recipes">Kembalikan Resep Contoh</button>
+          <button class="btn btn-ghost btn-sm btn-danger-text" type="button" data-setting-action="reset-all">Hapus Semua Data</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Bagian aplikasi">
+      <button class="tab" type="button" role="tab" data-tab="recipes" aria-selected="false" aria-controls="view" tabindex="-1">
+        <span class="tab-num">1</span>
+        <span class="tab-text"><strong>Resep</strong><small>Atur kumpulan resep</small></span>
+      </button>
+      <button class="tab active" type="button" role="tab" data-tab="planner" aria-selected="true" aria-controls="view" tabindex="0">
+        <span class="tab-num">2</span>
+        <span class="tab-text"><strong>Menu Mingguan</strong><small>Acak & kunci menu</small></span>
+      </button>
+      <button class="tab" type="button" role="tab" data-tab="shopping" aria-selected="false" aria-controls="view" tabindex="-1">
+        <span class="tab-num">3</span>
+        <span class="tab-text"><strong>Daftar Belanja</strong><small>Checklist otomatis</small></span>
+      </button>
+    </nav>
+
+    <main id="view" class="view" role="tabpanel" aria-live="polite"></main>
+
+    <footer class="foot">
+      <span>Data tersimpan lokal di browser ini — tanpa akun, tanpa server.</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js?v=20261218.1"></script>
+</body>
+</html>

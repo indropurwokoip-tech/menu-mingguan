@@ -1,0 +1,10 @@
+{
+  "name": "menu-mingguan",
+  "private": true,
+  "type": "module",
+  "description": "Rencana menu makan seminggu + daftar belanja otomatis. Situs statis tanpa backend.",
+  "scripts": {
+    "start": "npx serve . -l 8080",
+    "test": "node --test test/logic.test.mjs"
+  }
+}
