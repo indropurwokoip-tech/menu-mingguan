@@ -1,5 +1,7 @@
 # Menu Mingguan
 
+🔗 **Live:** https://indropurwokoip-tech.github.io/menu-mingguan/
+
 Aplikasi web statis untuk merencanakan menu makan seminggu dan otomatis mendapatkan daftar belanja. Tanpa akun, tanpa backend — semua data tersimpan di `localStorage` browser.
 
 ## Fitur
@@ -46,6 +48,14 @@ planner.js      tanggal minggu, generator acak, kunci slot, grid
 shopping.js     agregasi bahan, kategori, checklist, salin teks
 test/logic.test.mjs  uji unit Node untuk logika inti
 ```
+
+## Deploy ke GitHub Pages
+
+Setiap push ke branch `main` otomatis men-deploy situs lewat `.github/workflows/deploy.yml` (GitHub Actions). Deploy manual bisa lewat tab **Actions → Deploy to GitHub Pages → Run workflow**.
+
+- URL: https://indropurwokoip-tech.github.io/menu-mingguan/
+- Repo: https://github.com/indropurwokoip-tech/menu-mingguan
+- Pages diatur ke **Source: GitHub Actions**.
 
 ## Catatan
 
